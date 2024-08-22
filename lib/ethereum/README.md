@@ -89,7 +89,44 @@ We will use AWS Cloud9 to execute the subsequent commands. Follow the instructio
 
    **NOTE:** The default VPC must have at least two public subnets in different Availability Zones, and public subnet must set `Auto-assign public IPv4 address` to `YES`
 
-3. Configure  your setup
+3. With the [Node Runners blueprints for Ethereum](https://github.com/aws-samples/aws-blockchain-node-runners/tree/main/lib/ethereum), you can deploy both single Ethereum nodes and multi-node high-availability configurations on AWS. Furthermore, Node Runners is designed to support client diversity, with configurations available for a variety of client combinations for the Execution Layer (EL) and Consensus Layer (CL).
+
+Configure  your setup.
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Execution Layer Client</title>
+  <style>
+    nav {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <select id="execution-clients">
+    <option value="">Select an option</option>
+      <option value="lib/ethereum/geth-noderunners-docs.md">Geth Lighthouse</option>
+      <option value="lib/ethereum/lighthouse-erigon-noderunners-docs.md">Erigon Lighthouse</option>
+      <option value="lib/ethereum/prysm-erigon-noderunners-docs.md">Erigon Prysm</option>
+    </select>
+  </nav>
+
+  <script>
+    // Add event listener to the dropdown
+    document.getElementById('my-dropdown').addEventListener('change', function() {
+      var selectedValue = this.value;
+      if (selectedValue) {
+        window.location.href = selectedValue;
+      }
+    });
+  </script>
+</body>
+</html>
+
 
 Create your own copy of `.env` file and edit it:
 ```bash
